@@ -1,0 +1,53 @@
+﻿@model IEnumerable<_24DH110252_HoVietDanh_Lab07.Models.Product>
+
+@{
+    ViewBag.Title = "Danh sách sản phẩm";
+    int currentPage = ViewBag.CurrentPage;
+    int totalPages = ViewBag.TotalPages;
+ }
+
+<div class="container" mt-4>
+    <h2 class="mb-4 text-center">Danh sách sản phẩm</h2>
+
+    <div class="row">
+        @foreach (var item in Model)
+        {
+            <div class="col-md-6 col-lg-3 mb-4">
+                <div class="card h-100 text-center shadow-sm">
+                    <img src="~/Uploads/Product/@item.Image" class="card-img-top" style="width: 100%; object-fit: cover;" alt="@item.Name" />
+                    <div class="card-body">
+                        <h5 class="card-title">@item.Name</h5>
+                        <p class="card-text text-danger fw-bold">@item.Price.ToString("N0") đ</p>
+                        <a href="@Url.Action("Details", "Products", new {id = item.Id})" class="btn btn-primary btn-sm">Chi tiết</a>
+
+                        <a href="@Url.Action("AddToCart", "Cart", new {id = item.Id})" class="btn btn-success btn-sm mt-2">Thêm vào giỏ</a>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+    <!-- Phân trang-->
+    @if(totalPages > 1)
+    {
+    <nav aria-label="Page navigation" class="text-center">
+        <ul class="pagination justify-content-center">
+            <!--Nút Previous-->
+            <li class="page-item @(currentPage == 1 ? "disabled" : "")">
+                <a href="@Url.Action("Index", new {page = currentPage - 1})" class="page-link">Trước</a>
+            </li>
+            <!--Các nút trang-->
+            @for (int i = 1; i <= totalPages; i++)
+            {
+                <li class="page-item @(i == currentPage ? "active" : "")">
+                    <a href="@Url.Action("Index", new {page = i})" class="page-link">@i</a>
+                </li>
+            }
+            <!--Nút next-->
+            <li class="page-item @(currentPage == totalPages ? "disabled" : "")">
+                <a href="@Url.Action("Index", new {page = currentPage + 1})" class="page-link">Sau</a>
+            </li>
+        </ul>
+    </nav>
+
+    }
+</div>

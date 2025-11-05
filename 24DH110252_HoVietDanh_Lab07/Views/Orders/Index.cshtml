@@ -1,0 +1,27 @@
+﻿@model IEnumerable<_24DH110252_HoVietDanh_Lab07.Models.Order>
+
+<div class="container mt-4">
+    <h2>Danh sách đơn hàng</h2>
+    <table class="table table-bordered">
+        <thead class="table-light">
+            <tr>
+                <th>Mã đơn</th>
+                <th>Khách hàng</th>
+                <th>Ngày đặt</th>
+                <th>Tổng tiền</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var o in Model)
+            {
+                <tr>
+                    <td>@o.Id</td>
+                    <td>@o.CustomerName</td>
+                    <td>@o.OrderDate.ToString("dd/MM/yyyy HH:mm")</td>
+                    <td>@o.TotalAmount.ToString("N0") đ</td>
+                    <td><a href="@Url.Action("Details", new {id = o.Id})" class="btn btn-sm btn-info">Chi tiết</a></td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
